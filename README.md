@@ -1,6 +1,6 @@
 # squeeze: comic optimizer
 
-[![License](https://badgen.net/static/license/BSD/ab2b29?icon=freebsd)](LICENSE.md) [![AI](https://badgen.net/static/ai/Gemini|hint?color=886fbf&icon=google-gemini)](AI-DECLARATION.md)
+[![man page](https://badgen.net/static/man/page/yellow?icon=readthedocs)](https://mcandre.github.io/squeeze/mandoc/squeeze.html) [![License](https://badgen.net/static/license/BSD/ab2b29?icon=freebsd)](LICENSE.md) [![AI](https://badgen.net/static/ai/Gemini|hint?color=886fbf&icon=google-gemini)](AI-DECLARATION.md)
 
 # DOWNLOAD
 
