@@ -114,7 +114,7 @@ freshen() {
         cp "$source_archive" "$source_archive_normalized"
     fi
 
-    source_archive_normalized_basename="$(buup htmldecode "$source_archive_normalized_basename")"
+    source_archive_normalized_basename="$(xmlstarlet unesc "$source_archive_normalized_basename")"
     source_archive_normalized_basename="$(echo "$source_archive_normalized_basename" | sed "s/[[:blank:]]*:[[:blank:]]*/ - /g")"
     source_dir="${t}/${source_archive_normalized_basename%.*}"
 
@@ -134,15 +134,18 @@ freshen() {
             "$source_dir" \
             -type f \
             -iname "*.${EXTENSION}" \
-            -exec rename "s/(\\d+)(?=\\.\\w+$)/sprintf(\"%0${padding}d\", \$1)/e" "{}" \+
+            -exec rename "s/(\\d+)(?=\\.\\w+$)/sprintf(\"%0${padding}d\", \$1)/e" "{}" +
     done
 
     for EXTENSION in "${SOURCE_EXTENSIONS[@]}"; do
-        find "$source_dir" -type f -iname "*.${EXTENSION}" -print0 | while IFS= read -r -d $'\0' f; do
+        while IFS= read -r -d '' f; do
             b="${f%."${EXTENSION}"}"
             c="${b}.${TARGET_EXTENSION}"
-            magick "$f" "$c"
-        done
+            if ! magick -regard-warnings "$f" "$c"; then
+                rm -rf "$t"
+                exit 1
+            fi
+        done < <(find "$source_dir" -type f -iname "*.${EXTENSION}" -print0)
 
         find \
             "$source_dir" \

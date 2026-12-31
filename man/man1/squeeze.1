@@ -1,0 +1,66 @@
+.Dd December 31, 2026
+.Dt SQUEEZE 1
+.Os
+.Sh NAME
+.Nm squeeze
+.Nd comic optimizer
+.Sh SYNOPSIS
+.Nm
+[OPTIONS]
+.Ar <path> [<path> [...]]
+.Sh DESCRIPTION
+.Nm
+streamlines ecomics.
+.Ss Features
+.Pp
+.Bl -bullet
+.It
+Convert images to modern WEBP format
+.It
+Strip common file manager caches
+.It
+Normalize file extensions
+.It
+Normalize page order
+.El
+.Sh OUTPUT
+.Ar <input.fresh.cbz>
+.Sh OPTIONS
+.Fl a
+.Pp
+Enable author normalization.
+.Pp
+.Fl d
+.Pp
+Enable additional logging.
+.Pp
+.Fl h
+.Pp
+Show usage menu.
+.Pp
+.Fl v
+.Pp
+Show version banner.
+.Pp
+.Fl x Ar <glob>
+.Pp
+Default:
+.Li (.DS_Store Thumbs.db *.xml *.csv *.sfv *.txt final.webp)
+.Pp
+Append file path exclusion.
+.Sh EXAMPLES
+.Bd -literal
+% squeeze candy.zip
+
+% ls
+candy.fresh.cbz
+candy.zip
+.Ed
+.Sh EXIT STATUS
+.Xr style(9)
+.Sh BUGS
+.Lk https://github.com/mcandre/squeeze/issues "GitHub Issues"
+.Sh AUTHORS
+Andrew Pennebaker <n4jm4@pm.me>
+.Sh WWW
+.Lk https://mcandre.github.io/squeeze/ "Homepage"
